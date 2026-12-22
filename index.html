@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cloud App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 60px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    input, button {
+      font-size: 1rem;
+      padding: 8px;
+      margin: 5px;
+    }
+    #greeting {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      color: #2a6;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to My Cloud App</h1>
+
+  <form id="nameForm">
+    <label for="name">Enter your name:</label><br>
+    <input type="text" id="name" placeholder="Your name" required>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="greeting"></p>
+
+  <script>
+    document.getElementById('nameForm').addEventListener('submit', function (event) {
+      event.preventDefault(); // stop the page from reloading
+      const name = document.getElementById('name').value.trim();
+      // textContent (not innerHTML) keeps the input safe from HTML injection
+      document.getElementById('greeting').textContent = 'Hello, ' + name + '!';
+    });
+  </script>
+</body>
+</html>
